@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>URL Content Filter - Options</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 600px;
+      margin: 40px auto;
+      padding: 20px;
+      line-height: 1.6;
+    }
+    
+    .header {
+      text-align: center;
+      margin-bottom: 40px;
+      border-bottom: 2px solid #eee;
+      padding-bottom: 20px;
+    }
+    
+    .section {
+      margin-bottom: 30px;
+    }
+    
+    .section h3 {
+      color: #333;
+      border-left: 4px solid #4CAF50;
+      padding-left: 15px;
+    }
+    
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: bold;
+    }
+    
+    input[type="password"] {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid #ddd;
+      border-radius: 6px;
+      font-size: 14px;
+      box-sizing: border-box;
+    }
+    
+    input[type="password"]:focus {
+      border-color: #4CAF50;
+      outline: none;
+    }
+    
+    button {
+      background-color: #4CAF50;
+      color: white;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      margin-right: 10px;
+    }
+    
+    button:hover {
+      background-color: #45a049;
+    }
+    
+    button.secondary {
+      background-color: #f44336;
+    }
+    
+    button.secondary:hover {
+      background-color: #da190b;
+    }
+    
+    .redirect-urls {
+      background-color: #f9f9f9;
+      padding: 15px;
+      border-radius: 6px;
+      margin-top: 10px;
+    }
+    
+    .redirect-urls ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+    
+    .redirect-urls li {
+      margin-bottom: 5px;
+    }
+    
+    .redirect-urls a {
+      color: #0066cc;
+      text-decoration: none;
+    }
+    
+    .redirect-urls a:hover {
+      text-decoration: underline;
+    }
+    
+    .status {
+      margin-top: 15px;
+      padding: 12px;
+      border-radius: 6px;
+      text-align: center;
+    }
+    
+    .success {
+      background-color: #dff0d8;
+      color: #3c763d;
+      border: 1px solid #d6e9c6;
+    }
+    
+    .error {
+      background-color: #f2dede;
+      color: #a94442;
+      border: 1px solid #ebccd1;
+    }
+    
+    .info-box {
+      background-color: #e7f3ff;
+      border-left: 4px solid #2196F3;
+      padding: 15px;
+      margin: 20px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>URL Content Filter</h1>
+    <p>Configure your content filtering settings</p>
+  </div>
+  
+  <div class="section">
+    <h3>API Configuration</h3>
+    <label for="apiKey">OpenAI API Key:</label>
+    <input type="password" id="apiKey" placeholder="Enter your OpenAI API key">
+    <button id="saveKey">Save API Key</button>
+    <button id="testKey" class="secondary">Test API Key</button>
+    
+    <div class="info-box">
+      <strong>How to get an OpenAI API Key:</strong><br>
+      1. Visit <a href="https://platform.openai.com/api-keys" target="_blank">OpenAI API Keys</a><br>
+      2. Sign in to your account<br>
+      3. Click "Create new secret key"<br>
+      4. Copy the key and paste it above
+    </div>
+  </div>
+  
+  <div class="section">
+    <h3>Redirect URLs</h3>
+    <p>When inappropriate content is detected, users will be redirected to one of these URLs:</p>
+    <div class="redirect-urls">
+      <ul>
+        <li><a href="https://torahanytime.com/lectures/388385" target="_blank">https://torahanytime.com/lectures/388385</a></li>
+        <li><a href="https://torahanytime.com/lectures/382697" target="_blank">https://torahanytime.com/lectures/382697</a></li>
+        <li><a href="https://torahanytime.com/lectures/387864" target="_blank">https://torahanytime.com/lectures/387864</a></li>
+      </ul>
+    </div>
+  </div>
+  
+  <div class="section">
+    <h3>Cache Management</h3>
+    <p>Clear the URL analysis cache to force re-analysis of previously checked URLs:</p>
+    <button id="clearCache" class="secondary">Clear Cache</button>
+  </div>
+  
+  <div id="status" class="status" style="display: none;"></div>
+
+  <script src="options.js"></script>
+</body>
+</html>
